@@ -28,6 +28,7 @@ import Foundation
 //}
 
 struct Meal:Identifiable, Codable/*, Decodable*/{
+    var id: UUID = UUID()
     let mealID: String
     let mealName: String
     let mealMainIngredient: String
