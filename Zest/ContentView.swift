@@ -14,30 +14,9 @@ struct ContentView: View {
     @State private var mainIngredient: String = ""
 
     var body: some View {
-        let apiMealIngredients =
-            "https://www.themealdb.com/api/json/v1/1/filter.php?i=\(mainIngredient)"
-        VStack {
-            Form {
-                TextField("Main Ingredient", text: $mainIngredient)
-                    .textFieldStyle(RoundedBorderTextFieldStyle())
-
-                Section(header: Text("Search for a meal by its ID")) {
-                    TextField("Meal ID", text: $mealID)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
-                    Button("Search") {
-                        Section(
-                            header: Text(
-                                "Search for meals by their main ingredient"
-                            )
-                        ) {
-                        }
-                    }
-
-                }
-            }
-        }
-        .padding()
+        SearchView()
     }
+    
     private func mealSearchByIngredient() async {
         
     }
@@ -47,9 +26,6 @@ struct ContentView: View {
             "https://www.themealdb.com/api/json/v1/1/lookup.php?i=\(mealID)"
 
         guard let url = URL(string: apiMeal) else { return }
-
-        //        URLSession.shared.dataTask(with: url) { data, response, error in
-        //            guard let data = data, error == nil else { return }
 
         do {
             let (data, response): (Data, URLResponse) =
@@ -69,7 +45,7 @@ struct ContentView: View {
                 )
                 meals = dataDecode
                 
-                case 404:
+            case 404:
                 print("No data found")
             default:
                 print("Failed with status code: \(http.statusCode)")
