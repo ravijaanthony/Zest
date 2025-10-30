@@ -6,8 +6,8 @@
 //
 
 import Foundation
-//import SwiftData
 
+//import SwiftData
 
 //@Model
 //class MealByID(mainIngredient:String) {
@@ -27,10 +27,40 @@ import Foundation
 //    let mealID: MealByID
 //}
 
-struct Meal:Identifiable, Codable/*, Decodable*/{
+struct Meal: Identifiable, Codable /*, Decodable*/{
     var id: UUID = UUID()
-    let mealID: String
-    let mealName: String
-    let mealMainIngredient: String
-    let howToMake: String
+    var mealID: String
+    var mealName: String
+    var mealMainIngredient: String
+    var howToMake: String
+    
+    enum CodingKeys: String, CodingKey {
+        case mealID = "idMeal"
+        case mealName = "strMeal"
+        case mealMainIngredient = "strCategory"
+        case howToMake = "strInstructions"
+    }
+}
+
+struct MainIngredient: Identifiable, Codable, Hashable{
+    var id: UUID = UUID()
+    var selectedMealName: String
+    var finalMealImage: String
+    var finalMealID: String
+
+    //    init(mainIngredient: String, finalMealImage: String, finalMealID: String) {
+    //        self.mainIngredient = "strMeal"
+    //        self.finalMealImage = "strMealThumb"
+    //        self.finalMealID = "idMeal"
+    //    }
+
+    enum CodingKeys: String, CodingKey {
+        case selectedMealName = "strMeal"
+        case finalMealImage = "strMealThumb"
+        case finalMealID = "idMeal"
+    }
+}
+
+struct MealResponse: Codable {
+    let meals: [MainIngredient]
 }
