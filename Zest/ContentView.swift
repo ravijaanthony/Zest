@@ -32,7 +32,7 @@ struct ContentView: View {
                 Button("Find Meals") {
                     //                    let apiMealIngredients = "https://www.themealdb.com/api/json/v1/1/filter.php?i=\(mainIngredient)"
                     Task {
-                        let value = await mealSearchByIngredient(
+                        let _ = await mealSearchByIngredient(
                             mainIngredient: mainIngredientValue
                         )
 
@@ -206,11 +206,12 @@ struct ContentView: View {
                 switch http.statusCode {
                 case 200:
                     print("Success")
-                    let dataDecode = try JSONDecoder().decode(
-                        [Meal].self,
+                    struct MealLookupResponse: Decodable { let meals: [Meal] }
+                    let response = try JSONDecoder().decode(
+                        MealLookupResponse.self,
                         from: data
                     )
-                    meals = dataDecode
+                    meals = response.meals
     
                 case 404:
                     print("No data found")
@@ -227,3 +228,4 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
+

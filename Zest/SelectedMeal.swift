@@ -65,11 +65,13 @@ struct SelectedMeal: View {
                     let _ = Data(jsonString.utf8)
                 }
                 
-                let dataDecode = try JSONDecoder().decode(
-                    [Meal].self,
+                struct MealLookupResponse: Decodable { let meals: [Meal] }
+                let response = try JSONDecoder().decode(
+                    MealLookupResponse.self,
                     from: data
                 )
-                meals = dataDecode
+                meals = response.meals
+                mealDetail = response.meals.first
                 
             case 404:
                 print("No data found")
