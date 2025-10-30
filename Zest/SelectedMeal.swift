@@ -22,19 +22,11 @@ struct SelectedMeal: View {
                 if let mealDetail =
                     mealDetail{
                     Text(mealDetail.howToMake)
-                    //                AsyncImage(url: URL(string: selectedMeal.finalMealImage))
-                    //                                    .scaledToFit()
-                    
                 }else{
                     Text("Error: No Meal Selected")
                 }
             }
             .navigationBarTitle("Selected Meal")
-            //        .toolbar{
-            //            ToolbarItem(placement: .topBarLeading ){
-            //                Button("left_arrow"){ dissmiss() }
-            //            }
-            //        }
             .task{
                 await fetchMeal(mealID: selectedMeal.finalMealID)
             }
