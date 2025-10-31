@@ -62,8 +62,16 @@ struct SelectedMeal: View {
                     MealLookupResponse.self,
                     from: data
                 )
-                meals = response.meals
-                mealDetail = response.meals.first
+                
+                let fetchedMeals = response.meals
+                if !fetchedMeals.isEmpty{
+                    meals = response.meals
+                    mealDetail = response.meals.first
+                }else{
+                    meals = []
+                }
+                    
+                
                 
             case 404:
                 print("No data found")

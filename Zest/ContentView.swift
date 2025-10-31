@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var selectedMeal: MainIngredient?
 
     @State private var error: String?
+    @State private var hasSearched = false
 
     @State private var mealID: String = ""
     @State private var mainIngredientValue: String = ""
@@ -30,13 +31,19 @@ struct ContentView: View {
                     .textFieldStyle(RoundedBorderTextFieldStyle())
 
                 Button("Find Meals") {
-                    //                    let apiMealIngredients = "https://www.themealdb.com/api/json/v1/1/filter.php?i=\(mainIngredient)"
+                    error = nil
+                    hasSearched = true
                     Task {
                         let _ = await mealSearchByIngredient(
                             mainIngredient: mainIngredientValue
                         )
 
                     }
+                }
+                
+                if let error = error {
+                    Text(error)
+                        .foregroundStyle(.secondary)
                 }
 
                 List(mainMealIngredient) { meal in
@@ -84,28 +91,24 @@ struct ContentView: View {
             case 200:
                 print("Success")
 
-                //                                /// Print the JSON
-                //                                if let jsonString = String(data: data, encoding: .utf8) {
-                //                                    print(jsonString)
-                //                                }
-                //                print("Data: ", data)
-
-                //                let mealData = try JSONDecoder().decode(
-                //                    [MainIngredient].self,
-                //                    from: data
-                //                )
-                //                mainMealIngredient = mealData
-
-                let response = try JSONDecoder().decode(
-                    MealResponse.self,
-                    from: data
-                )
-                mainMealIngredient = response.meals
+                struct IngredientLookupResponse: Decodable { let meals: [MainIngredient]? }
+                let response = try JSONDecoder().decode(IngredientLookupResponse.self, from: data)
+                if let meals = response.meals, !meals.isEmpty {
+                    mainMealIngredient = meals
+                    error = nil
+                } else {
+                    mainMealIngredient = []
+                    error = "No meals found for \"\(mainIngredient)\"."
+                }
 
             case 404:
                 print("No meals found")
+                mainMealIngredient = []
+                error = "No meals found for \"\(mainIngredient)\"."
+            
             default:
                 print("Error")
+                error = "Something went wrong. Please try again."
             }
 
         } catch {
@@ -131,20 +134,26 @@ struct ContentView: View {
             switch http.statusCode {
             case 200:
                 print("Success")
-                struct MealLookupResponse: Decodable { let meals: [Meal] }
-                let response = try JSONDecoder().decode(
-                    MealLookupResponse.self,
-                    from: data
-                )
-                meals = response.meals
+                struct MealLookupResponse: Decodable { let meals: [Meal]? }
+                let response = try JSONDecoder().decode(MealLookupResponse.self, from: data)
+                if let fetchedMeals = response.meals, !fetchedMeals.isEmpty {
+                    meals = fetchedMeals
+                } else {
+                    meals = []
+                    error = "Unable to load meal details right now."
+                }
 
             case 404:
                 print("No data found")
+                meals = []
+                error = "Unable to load meal details right now."
+                
             default:
                 print("Failed with status code: \(http.statusCode)")
+                error = "Something went wrong. Please try again."
             }
         } catch {
-            print(error.localizedDescription)
+            print("Error catch: \(error.localizedDescription)")
         }
     }
 }
