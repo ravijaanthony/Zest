@@ -84,7 +84,7 @@ struct SelectedMeal: View {
     }
     
     func SelectedMealDetails(meal: Meal) -> some View {
-        let mealID_ = meal.mealID
+        _ = meal.mealID
         return VStack {
             Text(meal.mealName)
                 .font(.largeTitle)

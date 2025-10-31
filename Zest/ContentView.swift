@@ -27,10 +27,11 @@ struct ContentView: View {
         NavigationStack(path: $path) {
             VStack {
 
-                TextField("Main Ingredient", text: $mainIngredientValue)
-                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                TextField("Search by Ingredient", text: $mainIngredientValue)
+                    .textFieldStyle(.roundedBorder)
+                    .padding()
 
-                Button("Find Meals") {
+                Button("Search Meals") {
                     error = nil
                     hasSearched = true
                     Task {
@@ -40,6 +41,8 @@ struct ContentView: View {
 
                     }
                 }
+                .buttonStyle(.borderedProminent)
+                
                 
                 if let error = error {
                     Text(error)
