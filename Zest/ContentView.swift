@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var networkingService = NetworkingService()
+    @StateObject private var viewModel = NetworkingService()
 
     @State private var selectedMeal: MainIngredient?
 
@@ -32,10 +32,10 @@ struct ContentView: View {
                     .padding()
 
                 Button("Search Meals") {
-                    networkingService.error = nil
+                    viewModel.error = nil
                     hasSearched = true
                     Task {
-                        let _ = await networkingService.searchMealByIngredient(
+                        let _ = await viewModel.searchMealByIngredient(
                             mainIngredient: mainIngredientValue
                         )
 
@@ -43,19 +43,19 @@ struct ContentView: View {
                 }
                 .buttonStyle(.borderedProminent)
 
-                if let error = networkingService.error {
+                if let error = viewModel.error {
                     Text(error)
                         .foregroundStyle(.secondary)
                 }
 
-                List(networkingService.mainMealIngredient) { meal in
+                List(viewModel.mainMealIngredient) { meal in
                     Button(action: {
                         Task {
                             // set the selected meal to trigger navigation
                             selectedMeal = meal
                             print("Selected meal ID is \(meal.finalMealID)")
 
-                            await networkingService.searchMealByID(
+                            await viewModel.searchMealByID(
                                 mealID: meal.finalMealID
                             )
 
