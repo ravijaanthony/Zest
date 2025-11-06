@@ -21,7 +21,6 @@ class NetworkingService {
 
             let encodedSearchTerm = ingredient.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
             let apiURL = "https://www.themealdb.com/api/json/v1/1/search.php?s=\(encodedSearchTerm)"
-            // -----------------------------------
 
             guard let url = URL(string: apiURL) else {
                 throw NetworkError.badURL
