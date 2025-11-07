@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+<<<<<<< HEAD
     @StateObject private var viewModel = NetworkingService()
 
     @State private var selectedMeal: MainIngredient?
@@ -75,6 +76,13 @@ struct ContentView: View {
         }
         .padding()
     }
+=======
+    
+    var body: some View {
+        SearchView()
+    }
+    
+>>>>>>> feature/search-flow
 }
 
 #Preview {
