@@ -13,14 +13,14 @@ Zest aims to simplify recipe discovery by helping users explore recipes that mat
 🍽️ Recipe Discovery – Explore recipes based on your favourite food types.
 🔎 Food Exploration – Discover different food categories and culinary inspiration.
 📱 iOS Experience – Built as a native iOS application.
-
 More features can be documented as the application evolves.
 
 ## 🛠️ Built With
 Platform: iOS
 Development Environment: Xcode
 Project: Xcode project (.xcodeproj)
-Add the specific programming language, frameworks, APIs and dependencies used by the project here.
+API: TheMealDB
+Language: Swift
 
 ## 🚀 Getting Started
 Follow these steps to run Zest locally.
